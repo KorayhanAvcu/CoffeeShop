@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Category } from '../../../models/category';
 import { CategoryService } from '../../../services/category-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-category-create',
   styleUrl: './category-create.css',
   templateUrl: './category-create.html',
@@ -13,11 +13,12 @@ import { CategoryService } from '../../../services/category-service';
 export class CategoryCreate {
   private categoryService = inject(CategoryService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  category: Category = { id: 0, name: '' };
+  createForm = this.fb.group({ id: 0, name: ['', Validators.required]});
 
   create() {
-    this.categoryService.create(this.category).subscribe({
+    this.categoryService.create(this.createForm.getRawValue() as Category).subscribe({
       next: () => this.router.navigate(['/admin/categories']),
       error: (err) => console.log(err),
     });

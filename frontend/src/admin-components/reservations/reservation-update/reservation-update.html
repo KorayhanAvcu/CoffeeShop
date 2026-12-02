@@ -2,37 +2,35 @@
   <h3>Rezervasyon güncelle</h3>
 </div>
 
-<form class="form-panel" (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="reservation.id" />
-
+<form class="form-panel" [formGroup]="updateForm" (ngSubmit)="update()">
   <div class="field full">
     <label for="name">Ad</label>
-    <input id="name" type="text" name="name" [(ngModel)]="reservation.name" class="form-control" required />
+    <input id="name" type="text" formControlName="name" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="email">E-posta</label>
-    <input id="email" type="email" name="email" [(ngModel)]="reservation.email" class="form-control" required />
+    <input id="email" type="email" formControlName="email" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="date">Tarih</label>
-    <input id="date" type="date" name="date" [(ngModel)]="reservation.date" class="form-control" required />
+    <input id="date" type="date" formControlName="date" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="time">Saat</label>
-    <input id="time" type="time" name="time" [(ngModel)]="reservation.time" class="form-control" required />
+    <input id="time" type="time" formControlName="time" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="personCount">Kişi sayısı</label>
-    <input id="personCount" type="number" name="personCount" min="1" max="20" [(ngModel)]="reservation.personCount" class="form-control" required />
+    <input id="personCount" type="number" min="1" max="20" formControlName="personCount" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="status">Durum</label>
-    <select id="status" name="status" [(ngModel)]="reservation.status" class="form-control" required>
+    <select id="status" formControlName="status" class="form-control" required>
       @for (s of statuses; track s) {
       <option [value]="s">{{ s }}</option>
       }
@@ -40,7 +38,7 @@
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="updateForm.invalid">Güncelle</button>
     <a routerLink="/admin/reservations" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

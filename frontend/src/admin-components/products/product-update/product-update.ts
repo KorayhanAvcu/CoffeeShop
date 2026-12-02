@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Category } from '../../../models/category';
 import { Product } from '../../../models/product';
@@ -7,7 +7,7 @@ import { CategoryService } from '../../../services/category-service';
 import { ProductService } from '../../../services/product-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-product-update',
   styleUrl: './product-update.css',
   templateUrl: './product-update.html',
@@ -16,18 +16,19 @@ export class ProductUpdate implements OnInit {
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
   categories = signal<Category[]>([]);
 
-  product: Product = {
+  updateForm = this.fb.group({
     id: 0,
-    name: '',
+    name: ['', Validators.required],
     description: '',
-    price: 0,
+    price: [0, Validators.required],
     imageUrl: '',
-    categoryId: 0,
+    categoryId: [0, Validators.min(1)],
     categoryName: '',
-  };
+  });
 
   ngOnInit() {
     const rowData = history.state?.data as Product | undefined;
@@ -37,7 +38,7 @@ export class ProductUpdate implements OnInit {
       this.router.navigate(['/admin/products']);
       return;
     }
-    this.product = { ...rowData }; // kopya üzerinde çalış
+    this.updateForm.patchValue(rowData);
 
     this.categoryService.getAll().subscribe({
       next: (response) => this.categories.set(response),
@@ -46,7 +47,7 @@ export class ProductUpdate implements OnInit {
   }
 
   update() {
-    this.productService.update(this.product).subscribe({
+    this.productService.update(this.updateForm.getRawValue() as Product).subscribe({
       next: () => this.router.navigate(['/admin/products']),
       error: (err) => console.log(err),
     });

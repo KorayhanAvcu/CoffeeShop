@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Reservation } from '../../../models/reservation';
 import { ReservationService } from '../../../services/reservation-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-reservation-update',
   styleUrl: './reservation-update.css',
   templateUrl: './reservation-update.html',
@@ -13,20 +13,21 @@ import { ReservationService } from '../../../services/reservation-service';
 export class ReservationUpdate implements OnInit {
   private reservationService = inject(ReservationService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
   // Backend'in kabul ettiği durumlar (ReservationStatus)
   statuses = ['Bekliyor', 'Onaylandı', 'İptal'];
 
-  reservation: Reservation = {
+  updateForm = this.fb.group({
     id: 0,
-    name: '',
-    email: '',
-    date: '',
-    time: '',
-    personCount: 1,
-    status: 'Bekliyor',
+    name: ['', Validators.required],
+    email: ['', Validators.required],
+    date: ['', Validators.required],
+    time: ['', Validators.required],
+    personCount: [1, Validators.required],
+    status: ['Bekliyor', Validators.required],
     createdAt: '',
-  };
+  });
 
   ngOnInit() {
     const rowData = history.state?.data as Reservation | undefined;
@@ -36,11 +37,11 @@ export class ReservationUpdate implements OnInit {
       this.router.navigate(['/admin/reservations']);
       return;
     }
-    this.reservation = { ...rowData, time: rowData.time.slice(0, 5) }; // <input type="time"> HH:mm ister
+    this.updateForm.patchValue({ ...rowData, time: rowData.time.slice(0, 5) }); // <input type="time"> HH:mm ister
   }
 
   update() {
-    this.reservationService.update(this.reservation).subscribe({
+    this.reservationService.update(this.updateForm.getRawValue() as Reservation).subscribe({
       next: () => this.router.navigate(['/admin/reservations']),
       error: (err) => console.log(err),
     });

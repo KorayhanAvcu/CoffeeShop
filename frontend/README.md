@@ -127,7 +127,7 @@ src/
 
 ## Bilinen notlar
 
-- **Formlar `ngModel` ile yazıldı (Template-driven).** Ödev metnindeki örnek `patchValue` (Reactive Forms) kullanıyor, hangisinin istendiği hocaya sorulacak (`YOL-HARITASI.md` madde 3.8).
+- **Formlar:** Admin ekleme ve güncelleme formları ödevdeki örneğe uygun **Reactive Forms** (`FormGroup`, `patchValue`, `Validators`). Giriş ve ziyaretçi formları (rezervasyon, iletişim, bülten) `ngModel` ile yazıldı.
 - **Tarih ve saat alanları** temanın Bootstrap 4 eklentisi yerine tarayıcının kendi `type="date"` / `type="time"` alanlarıdır (proje Bootstrap 5 kullanıyor).
 - **Navbar:** Temadaki "Pages" açılır menüsü düz bağlantılara çevrildi.
 - Yorumlar bölümündeki owl.carousel, veri geldikten sonra elle başlatılır ve sayfadan çıkılırken temizlenir.

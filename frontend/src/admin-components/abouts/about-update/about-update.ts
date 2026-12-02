@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { About } from '../../../models/about';
 import { AboutService } from '../../../services/about-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-about-update',
   styleUrl: './about-update.css',
   templateUrl: './about-update.html',
@@ -13,8 +13,9 @@ import { AboutService } from '../../../services/about-service';
 export class AboutUpdate implements OnInit {
   private aboutService = inject(AboutService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  about: About = { id: 0, title: '', subtitle: '', story: '', vision: '', imageUrl: '' };
+  updateForm = this.fb.group({ id: 0, title: ['', Validators.required], subtitle: '', story: ['', Validators.required], vision: ['', Validators.required], imageUrl: ['', Validators.required]});
 
   ngOnInit() {
     const rowData = history.state?.data as About | undefined;
@@ -24,11 +25,11 @@ export class AboutUpdate implements OnInit {
       this.router.navigate(['/admin/abouts']);
       return;
     }
-    this.about = { ...rowData }; // kopya üzerinde çalış
+    this.updateForm.patchValue(rowData);
   }
 
   update() {
-    this.aboutService.update(this.about).subscribe({
+    this.aboutService.update(this.updateForm.getRawValue() as About).subscribe({
       next: () => this.router.navigate(['/admin/abouts']),
       error: (err) => console.log(err),
     });

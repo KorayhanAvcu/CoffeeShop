@@ -2,34 +2,34 @@
   <h3>Yeni hakkımızda</h3>
 </div>
 
-<form class="form-panel" (submit)="create()">
+<form class="form-panel" [formGroup]="createForm" (ngSubmit)="create()">
   <div class="field full">
     <label for="title">Başlık</label>
-    <input id="title" type="text" name="title" [(ngModel)]="about.title" class="form-control" required />
+    <input id="title" type="text" formControlName="title" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="subtitle">Alt başlık</label>
-    <input id="subtitle" type="text" name="subtitle" [(ngModel)]="about.subtitle" class="form-control" />
+    <input id="subtitle" type="text" formControlName="subtitle" class="form-control" />
   </div>
 
   <div class="field full">
     <label for="story">Hikâye</label>
-    <textarea id="story" name="story" rows="3" [(ngModel)]="about.story" class="form-control" required></textarea>
+    <textarea id="story" rows="3" formControlName="story" class="form-control" required></textarea>
   </div>
 
   <div class="field full">
     <label for="vision">Vizyon</label>
-    <textarea id="vision" name="vision" rows="3" [(ngModel)]="about.vision" class="form-control" required></textarea>
+    <textarea id="vision" rows="3" formControlName="vision" class="form-control" required></textarea>
   </div>
 
   <div class="field full">
     <label for="imageUrl">Resim adresi</label>
-    <input id="imageUrl" type="text" name="imageUrl" [(ngModel)]="about.imageUrl" class="form-control" required />
+    <input id="imageUrl" type="text" formControlName="imageUrl" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Kaydet</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="createForm.invalid">Kaydet</button>
     <a routerLink="/admin/abouts" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

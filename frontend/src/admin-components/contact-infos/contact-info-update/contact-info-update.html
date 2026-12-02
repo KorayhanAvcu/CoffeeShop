@@ -2,51 +2,49 @@
   <h3>İletişim bilgisi güncelle</h3>
 </div>
 
-<form class="form-panel" (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="contactInfo.id" />
-
+<form class="form-panel" [formGroup]="updateForm" (ngSubmit)="update()">
   <div class="field full">
     <label for="address">Adres</label>
-    <input id="address" type="text" name="address" [(ngModel)]="contactInfo.address" class="form-control" required />
+    <input id="address" type="text" formControlName="address" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="phone">Telefon</label>
-    <input id="phone" type="text" name="phone" [(ngModel)]="contactInfo.phone" class="form-control" required />
+    <input id="phone" type="text" formControlName="phone" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="email">E-posta</label>
-    <input id="email" type="text" name="email" [(ngModel)]="contactInfo.email" class="form-control" required />
+    <input id="email" type="text" formControlName="email" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="description">Açıklama</label>
-    <textarea id="description" name="description" rows="3" [(ngModel)]="contactInfo.description" class="form-control"></textarea>
+    <textarea id="description" rows="3" formControlName="description" class="form-control"></textarea>
   </div>
 
   <div class="field full">
     <label for="twitter">Twitter adresi</label>
-    <input id="twitter" type="text" name="twitter" [(ngModel)]="contactInfo.twitter" class="form-control" />
+    <input id="twitter" type="text" formControlName="twitter" class="form-control" />
   </div>
 
   <div class="field full">
     <label for="facebook">Facebook adresi</label>
-    <input id="facebook" type="text" name="facebook" [(ngModel)]="contactInfo.facebook" class="form-control" />
+    <input id="facebook" type="text" formControlName="facebook" class="form-control" />
   </div>
 
   <div class="field full">
     <label for="linkedIn">LinkedIn adresi</label>
-    <input id="linkedIn" type="text" name="linkedIn" [(ngModel)]="contactInfo.linkedIn" class="form-control" />
+    <input id="linkedIn" type="text" formControlName="linkedIn" class="form-control" />
   </div>
 
   <div class="field full">
     <label for="instagram">Instagram adresi</label>
-    <input id="instagram" type="text" name="instagram" [(ngModel)]="contactInfo.instagram" class="form-control" />
+    <input id="instagram" type="text" formControlName="instagram" class="form-control" />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="updateForm.invalid">Güncelle</button>
     <a routerLink="/admin/contact-infos" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

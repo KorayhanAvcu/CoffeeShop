@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ContactInfo } from '../../../models/contact-info';
 import { ContactInfoService } from '../../../services/contact-info-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-contact-info-update',
   styleUrl: './contact-info-update.css',
   templateUrl: './contact-info-update.html',
@@ -13,8 +13,9 @@ import { ContactInfoService } from '../../../services/contact-info-service';
 export class ContactInfoUpdate implements OnInit {
   private contactInfoService = inject(ContactInfoService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  contactInfo: ContactInfo = { id: 0, address: '', phone: '', email: '', description: '', twitter: '', facebook: '', linkedIn: '', instagram: '' };
+  updateForm = this.fb.group({ id: 0, address: ['', Validators.required], phone: ['', Validators.required], email: ['', Validators.required], description: '', twitter: '', facebook: '', linkedIn: '', instagram: '' });
 
   ngOnInit() {
     const rowData = history.state?.data as ContactInfo | undefined;
@@ -24,11 +25,11 @@ export class ContactInfoUpdate implements OnInit {
       this.router.navigate(['/admin/contact-infos']);
       return;
     }
-    this.contactInfo = { ...rowData };
+    this.updateForm.patchValue(rowData);
   }
 
   update() {
-    this.contactInfoService.update(this.contactInfo).subscribe({
+    this.contactInfoService.update(this.updateForm.getRawValue() as ContactInfo).subscribe({
       next: () => this.router.navigate(['/admin/contact-infos']),
       error: (err) => console.log(err),
     });

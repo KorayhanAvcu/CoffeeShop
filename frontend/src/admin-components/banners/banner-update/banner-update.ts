@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Banner } from '../../../models/banner';
 import { BannerService } from '../../../services/banner-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-banner-update',
   styleUrl: './banner-update.css',
   templateUrl: './banner-update.html',
@@ -13,8 +13,9 @@ import { BannerService } from '../../../services/banner-service';
 export class BannerUpdate implements OnInit {
   private bannerService = inject(BannerService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  banner: Banner = { id: 0, title: '', subtitle: '', description: '', imageUrl: '' };
+  updateForm = this.fb.group({ id: 0, title: ['', Validators.required], subtitle: ['', Validators.required], description: '', imageUrl: ['', Validators.required]});
 
   ngOnInit() {
     const rowData = history.state?.data as Banner | undefined;
@@ -24,11 +25,11 @@ export class BannerUpdate implements OnInit {
       this.router.navigate(['/admin/banners']);
       return;
     }
-    this.banner = { ...rowData }; // kopya üzerinde çalış
+    this.updateForm.patchValue(rowData);
   }
 
   update() {
-    this.bannerService.update(this.banner).subscribe({
+    this.bannerService.update(this.updateForm.getRawValue() as Banner).subscribe({
       next: () => this.router.navigate(['/admin/banners']),
       error: (err) => console.log(err),
     });

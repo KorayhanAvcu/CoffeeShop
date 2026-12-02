@@ -79,6 +79,6 @@ CoffeeShop/
 
 ## Bilinen notlar
 
-- Formlar `ngModel` (Template-driven) ile yazıldı. Reactive Forms mu isteniyor, hocaya sorulacak (`frontend/YOL-HARITASI.md` madde 3.8).
+- Admin ekleme ve güncelleme formları Reactive Forms (`FormGroup`, `patchValue`), giriş ve ziyaretçi formları `ngModel` ile yazıldı.
 - Tarih ve saat alanları tarayıcının kendi `type="date"` / `type="time"` alanlarıdır. Temadaki "Pages" açılır menüsü düz bağlantılara çevrildi, Google haritası kaldırıldı.
 - Ziyaretçi formlarının `POST` uçları `201` ile düz metin döner, ön yüz `responseType: 'text'` ile okur.

@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Testimonial } from '../../../models/testimonial';
 import { TestimonialService } from '../../../services/testimonial-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-testimonial-update',
   styleUrl: './testimonial-update.css',
   templateUrl: './testimonial-update.html',
@@ -13,8 +13,9 @@ import { TestimonialService } from '../../../services/testimonial-service';
 export class TestimonialUpdate implements OnInit {
   private testimonialService = inject(TestimonialService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  testimonial: Testimonial = { id: 0, clientName: '', profession: '', comment: '', imageUrl: '' };
+  updateForm = this.fb.group({ id: 0, clientName: ['', Validators.required], profession: '', comment: ['', Validators.required], imageUrl: '' });
 
   ngOnInit() {
     const rowData = history.state?.data as Testimonial | undefined;
@@ -24,11 +25,11 @@ export class TestimonialUpdate implements OnInit {
       this.router.navigate(['/admin/testimonials']);
       return;
     }
-    this.testimonial = { ...rowData }; // kopya üzerinde çalış
+    this.updateForm.patchValue(rowData);
   }
 
   update() {
-    this.testimonialService.update(this.testimonial).subscribe({
+    this.testimonialService.update(this.updateForm.getRawValue() as Testimonial).subscribe({
       next: () => this.router.navigate(['/admin/testimonials']),
       error: (err) => console.log(err),
     });

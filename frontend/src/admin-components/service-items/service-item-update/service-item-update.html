@@ -2,31 +2,29 @@
   <h3>Hizmet güncelle</h3>
 </div>
 
-<form class="form-panel" (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="serviceItem.id" />
-
+<form class="form-panel" [formGroup]="updateForm" (ngSubmit)="update()">
   <div class="field full">
     <label for="title">Başlık</label>
-    <input id="title" type="text" name="title" [(ngModel)]="serviceItem.title" class="form-control" required />
+    <input id="title" type="text" formControlName="title" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="description">Açıklama</label>
-    <textarea id="description" name="description" rows="3" [(ngModel)]="serviceItem.description" class="form-control" required></textarea>
+    <textarea id="description" rows="3" formControlName="description" class="form-control" required></textarea>
   </div>
 
   <div class="field full">
     <label for="icon">İkon (örn. fa fa-coffee)</label>
-    <input id="icon" type="text" name="icon" [(ngModel)]="serviceItem.icon" class="form-control" />
+    <input id="icon" type="text" formControlName="icon" class="form-control" />
   </div>
 
   <div class="field full">
     <label for="imageUrl">Resim adresi</label>
-    <input id="imageUrl" type="text" name="imageUrl" [(ngModel)]="serviceItem.imageUrl" class="form-control" required />
+    <input id="imageUrl" type="text" formControlName="imageUrl" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="updateForm.invalid">Güncelle</button>
     <a routerLink="/admin/service-items" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

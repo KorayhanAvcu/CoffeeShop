@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Offer } from '../../../models/offer';
 import { OfferService } from '../../../services/offer-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-offer-update',
   styleUrl: './offer-update.css',
   templateUrl: './offer-update.html',
@@ -13,8 +13,9 @@ import { OfferService } from '../../../services/offer-service';
 export class OfferUpdate implements OnInit {
   private offerService = inject(OfferService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  offer: Offer = { id: 0, discountText: '', title: '', description: '', placement: 'Home' };
+  updateForm = this.fb.group({ id: 0, discountText: ['', Validators.required], title: ['', Validators.required], description: '', placement: ['Home', Validators.required]});
 
   ngOnInit() {
     const rowData = history.state?.data as Offer | undefined;
@@ -24,11 +25,11 @@ export class OfferUpdate implements OnInit {
       this.router.navigate(['/admin/offers']);
       return;
     }
-    this.offer = { ...rowData };
+    this.updateForm.patchValue(rowData);
   }
 
   update() {
-    this.offerService.update(this.offer).subscribe({
+    this.offerService.update(this.updateForm.getRawValue() as Offer).subscribe({
       next: () => this.router.navigate(['/admin/offers']),
       error: (err) => console.log(err),
     });

@@ -2,19 +2,19 @@
   <h3>Yeni çalışma saati</h3>
 </div>
 
-<form class="form-panel" (submit)="create()">
+<form class="form-panel" [formGroup]="createForm" (ngSubmit)="create()">
   <div class="field full">
     <label for="dayRange">Günler (örn. Pazartesi - Cuma)</label>
-    <input id="dayRange" type="text" name="dayRange" [(ngModel)]="openHour.dayRange" class="form-control" required />
+    <input id="dayRange" type="text" formControlName="dayRange" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="hours">Saatler (örn. 08:00 - 20:00)</label>
-    <input id="hours" type="text" name="hours" [(ngModel)]="openHour.hours" class="form-control" required />
+    <input id="hours" type="text" formControlName="hours" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Kaydet</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="createForm.invalid">Kaydet</button>
     <a routerLink="/admin/open-hours" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

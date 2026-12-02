@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ContactInfo } from '../../../models/contact-info';
 import { ContactInfoService } from '../../../services/contact-info-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-contact-info-create',
   styleUrl: './contact-info-create.css',
   templateUrl: './contact-info-create.html',
@@ -13,11 +13,12 @@ import { ContactInfoService } from '../../../services/contact-info-service';
 export class ContactInfoCreate {
   private contactInfoService = inject(ContactInfoService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  contactInfo: ContactInfo = { id: 0, address: '', phone: '', email: '', description: '', twitter: '', facebook: '', linkedIn: '', instagram: '' };
+  createForm = this.fb.group({ id: 0, address: ['', Validators.required], phone: ['', Validators.required], email: ['', Validators.required], description: '', twitter: '', facebook: '', linkedIn: '', instagram: '' });
 
   create() {
-    this.contactInfoService.create(this.contactInfo).subscribe({
+    this.contactInfoService.create(this.createForm.getRawValue() as ContactInfo).subscribe({
       next: () => this.router.navigate(['/admin/contact-infos']),
       error: (err) => console.log(err),
     });

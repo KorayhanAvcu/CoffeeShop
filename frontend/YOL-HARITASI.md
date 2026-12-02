@@ -67,7 +67,7 @@ Diğer tüm modüller bundan kopyalanacak.
 - [x] 3.5 Güncelleme sayfası: state boşsa listeye yönlendir (F5 testi)
 - [x] 3.6 Tipleri tamamla (`delete(id)` → `delete(id: number)`)
 - [x] 3.7 Servisler `@Injectable({ providedIn: 'root' })` yapıldı (ödev metnindeki gibi)
-- [ ] 3.8 Ödevdeki örnek `patchValue` kullanıyor (Reactive Forms), sizin kod `ngModel`. Hocaya hangisini istediğini sor.
+- [x] 3.8 Admin create/update formları ödevdeki gibi Reactive Forms (`FormGroup`, `patchValue`) yapıldı; giriş ve ziyaretçi formları `ngModel` kaldı
 
 ---
 

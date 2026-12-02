@@ -2,16 +2,14 @@
   <h3>Kategori güncelle</h3>
 </div>
 
-<form class="form-panel" (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="category.id" />
-
+<form class="form-panel" [formGroup]="updateForm" (ngSubmit)="update()">
   <div class="field">
     <label for="name">Kategori adı</label>
-    <input id="name" type="text" name="name" [(ngModel)]="category.name" class="form-control" required />
+    <input id="name" type="text" formControlName="name" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="updateForm.invalid">Güncelle</button>
     <a routerLink="/admin/categories" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

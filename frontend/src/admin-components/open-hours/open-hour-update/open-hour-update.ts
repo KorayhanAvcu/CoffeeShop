@@ -1,11 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { OpenHour } from '../../../models/open-hour';
 import { OpenHourService } from '../../../services/open-hour-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-open-hour-update',
   styleUrl: './open-hour-update.css',
   templateUrl: './open-hour-update.html',
@@ -13,8 +13,9 @@ import { OpenHourService } from '../../../services/open-hour-service';
 export class OpenHourUpdate implements OnInit {
   private openHourService = inject(OpenHourService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  openHour: OpenHour = { id: 0, dayRange: '', hours: '' };
+  updateForm = this.fb.group({ id: 0, dayRange: ['', Validators.required], hours: ['', Validators.required]});
 
   ngOnInit() {
     const rowData = history.state?.data as OpenHour | undefined;
@@ -24,11 +25,11 @@ export class OpenHourUpdate implements OnInit {
       this.router.navigate(['/admin/open-hours']);
       return;
     }
-    this.openHour = { ...rowData };
+    this.updateForm.patchValue(rowData);
   }
 
   update() {
-    this.openHourService.update(this.openHour).subscribe({
+    this.openHourService.update(this.updateForm.getRawValue() as OpenHour).subscribe({
       next: () => this.router.navigate(['/admin/open-hours']),
       error: (err) => console.log(err),
     });

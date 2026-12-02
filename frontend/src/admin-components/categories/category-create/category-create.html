@@ -2,14 +2,14 @@
   <h3>Yeni kategori</h3>
 </div>
 
-<form class="form-panel" (submit)="create()">
+<form class="form-panel" [formGroup]="createForm" (ngSubmit)="create()">
   <div class="field">
     <label for="name">Kategori adı</label>
-    <input id="name" type="text" name="name" [(ngModel)]="category.name" class="form-control" required />
+    <input id="name" type="text" formControlName="name" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Kaydet</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="createForm.invalid">Kaydet</button>
     <a routerLink="/admin/categories" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

@@ -2,21 +2,19 @@
   <h3>Çalışma saati güncelle</h3>
 </div>
 
-<form class="form-panel" (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="openHour.id" />
-
+<form class="form-panel" [formGroup]="updateForm" (ngSubmit)="update()">
   <div class="field full">
     <label for="dayRange">Günler (örn. Pazartesi - Cuma)</label>
-    <input id="dayRange" type="text" name="dayRange" [(ngModel)]="openHour.dayRange" class="form-control" required />
+    <input id="dayRange" type="text" formControlName="dayRange" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="hours">Saatler (örn. 08:00 - 20:00)</label>
-    <input id="hours" type="text" name="hours" [(ngModel)]="openHour.hours" class="form-control" required />
+    <input id="hours" type="text" formControlName="hours" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="updateForm.invalid">Güncelle</button>
     <a routerLink="/admin/open-hours" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>

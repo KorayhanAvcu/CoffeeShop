@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { OpenHour } from '../../../models/open-hour';
 import { OpenHourService } from '../../../services/open-hour-service';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, ReactiveFormsModule],
   selector: 'app-open-hour-create',
   styleUrl: './open-hour-create.css',
   templateUrl: './open-hour-create.html',
@@ -13,11 +13,12 @@ import { OpenHourService } from '../../../services/open-hour-service';
 export class OpenHourCreate {
   private openHourService = inject(OpenHourService);
   private router = inject(Router);
+  private fb = inject(NonNullableFormBuilder);
 
-  openHour: OpenHour = { id: 0, dayRange: '', hours: '' };
+  createForm = this.fb.group({ id: 0, dayRange: ['', Validators.required], hours: ['', Validators.required]});
 
   create() {
-    this.openHourService.create(this.openHour).subscribe({
+    this.openHourService.create(this.createForm.getRawValue() as OpenHour).subscribe({
       next: () => this.router.navigate(['/admin/open-hours']),
       error: (err) => console.log(err),
     });

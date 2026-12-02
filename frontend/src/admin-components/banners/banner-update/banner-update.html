@@ -2,31 +2,29 @@
   <h3>Banner güncelle</h3>
 </div>
 
-<form class="form-panel" (submit)="update()">
-  <input type="hidden" name="id" [(ngModel)]="banner.id" />
-
+<form class="form-panel" [formGroup]="updateForm" (ngSubmit)="update()">
   <div class="field full">
     <label for="title">Başlık</label>
-    <input id="title" type="text" name="title" [(ngModel)]="banner.title" class="form-control" required />
+    <input id="title" type="text" formControlName="title" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="subtitle">Alt başlık</label>
-    <input id="subtitle" type="text" name="subtitle" [(ngModel)]="banner.subtitle" class="form-control" required />
+    <input id="subtitle" type="text" formControlName="subtitle" class="form-control" required />
   </div>
 
   <div class="field full">
     <label for="description">Açıklama</label>
-    <textarea id="description" name="description" rows="3" [(ngModel)]="banner.description" class="form-control"></textarea>
+    <textarea id="description" rows="3" formControlName="description" class="form-control"></textarea>
   </div>
 
   <div class="field full">
     <label for="imageUrl">Resim adresi</label>
-    <input id="imageUrl" type="text" name="imageUrl" [(ngModel)]="banner.imageUrl" class="form-control" required />
+    <input id="imageUrl" type="text" formControlName="imageUrl" class="form-control" required />
   </div>
 
   <div class="form-actions">
-    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <button type="submit" class="abtn abtn-primary" [disabled]="updateForm.invalid">Güncelle</button>
     <a routerLink="/admin/banners" class="abtn abtn-line">Vazgeç</a>
   </div>
 </form>
