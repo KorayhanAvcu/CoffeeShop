@@ -160,3 +160,7 @@ src/
 ## Yol haritası
 
 Adım adım ilerleme listesi için `YOL-HARITASI.md` dosyasına bakın.
+
+## Öğrenme rehberi
+
+Projedeki Angular mantığını (admin ve kullanıcı tarafı) gerçek kodla anlatan rehber: [ANGULAR-OGRENME-REHBERI.md](ANGULAR-OGRENME-REHBERI.md).
