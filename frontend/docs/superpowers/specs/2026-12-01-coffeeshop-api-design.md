@@ -23,7 +23,7 @@ Eski proje (`MyAcademy.JwtWithIdentity`) değiştirilmez, bakmak için durur.
 ## Teknik kararlar
 - Konum: `backend/`, proje adı `CoffeeShop.API`
 - .NET 8, Controller tabanlı Web API, Swagger (Bearer token giriş alanı açık)
-- EF Core 8, SQL Server `KORAYHAN\SQLEXPRESS`, veritabanı `CoffeeShopDb`
+- EF Core 8, SQL Server `localhost\SQLEXPRESS`, veritabanı `CoffeeShopDb`
 - ASP.NET Core Identity (`int` anahtar) ve JWT, süre 60 dakika, `ClockSkew` sıfır
 - JWT anahtarı ve ilk admin şifresi `dotnet user-secrets` içinde, repoya girmez
 - Klasörler: `Entities`, `DTOs`, `Context`, `Controllers`, `Services`, `Options`
