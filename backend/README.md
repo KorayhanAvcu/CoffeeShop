@@ -29,7 +29,7 @@ Notlar:
 
 Gereksinimler: **.NET 8 SDK**, SQL Server (LocalDB ya da Express).
 
-1. **Bağlantı adresi:** `CoffeeShop.API/appsettings.json` içindeki `ConnectionStrings:CoffeeShopConnection` değerini kendi SQL Server'ına göre düzenle.
+1. **Bağlantı adresi:** `CoffeeShop.API/appsettings.json` içindeki `ConnectionStrings:CoffeeShopConnection` değerini gerekirse kendi SQL Server'ına göre düzenle (varsayılan: `localhost\SQLEXPRESS`).
 2. **Gizli ayarlar** kaynak koda yazılmaz, `user-secrets` ile verilir. İki anahtar gerekir:
    ```powershell
    cd CoffeeShop.API

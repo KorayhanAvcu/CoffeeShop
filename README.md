@@ -35,7 +35,7 @@ Tüm ekran görüntüleri: [frontend/docs/screenshots](frontend/docs/screenshots
 
 ### 1. Backend
 
-1. `backend/CoffeeShop.API/appsettings.json` içindeki `ConnectionStrings:CoffeeShopConnection` değerini **kendi SQL Server'ına göre düzenle** (şu an geliştiricinin makinesine ayarlı).
+1. `backend/CoffeeShop.API/appsettings.json` içindeki `ConnectionStrings:CoffeeShopConnection` değerini gerekirse kendi SQL Server'ına göre düzenle (varsayılan: `localhost\SQLEXPRESS`).
 2. Gizli ayarları `user-secrets` ile ver (kaynak koda yazılmaz). İkisi de gereklidir:
    ```powershell
    cd backend/CoffeeShop.API
@@ -76,9 +76,3 @@ CoffeeShop/
 ├── frontend/     Angular uygulaması (src/, docs/screenshots/, YOL-HARITASI.md)
 └── backend/      ASP.NET Core API (CoffeeShop.API/, CoffeeShop.sln)
 ```
-
-## Bilinen notlar
-
-- Admin ekleme ve güncelleme formları Reactive Forms (`FormGroup`, `patchValue`), giriş ve ziyaretçi formları `ngModel` ile yazıldı.
-- Tarih ve saat alanları tarayıcının kendi `type="date"` / `type="time"` alanlarıdır. Temadaki "Pages" açılır menüsü düz bağlantılara çevrildi, Google haritası kaldırıldı.
-- Ziyaretçi formlarının `POST` uçları `201` ile düz metin döner, ön yüz `responseType: 'text'` ile okur.

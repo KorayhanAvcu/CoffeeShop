@@ -80,7 +80,7 @@ Arka yüz aynı reponun `backend/` klasöründedir: **CoffeeShop API** (ASP.NET 
 1. **Backend'i başlat** (`backend/` klasörü):
    - Visual Studio'da `CoffeeShop.sln` dosyasını aç, `https` profiliyle çalıştır (`F5`).
    - API `https://localhost:7000` adresinde açılır, Swagger: `https://localhost:7000/swagger`.
-   - Bağlantı adresi `CoffeeShop.API/appsettings.json` içindeki `ConnectionStrings:CoffeeShopConnection` anahtarında tanımlıdır, kendi SQL Server'ına göre düzenle.
+   - Bağlantı adresi `CoffeeShop.API/appsettings.json` içindeki `ConnectionStrings:CoffeeShopConnection` anahtarında tanımlıdır, gerekirse kendi SQL Server'ına göre düzenle (varsayılan: `localhost\SQLEXPRESS`).
    - Veritabanı uygulama açılırken **kendiliğinden oluşmaz**, migration'ları uygulamak gerekir (`backend/CoffeeShop.API` klasöründe):
      ```powershell
      dotnet ef database update
@@ -124,14 +124,6 @@ src/
 ```
 
 `ui-components/page`, başlık bandını ve route verisine (`data`) göre seçilen bölümü gösteren tek bir sayfa kabuğudur (`/about`, `/services`, `/menu`, `/reservation`, `/testimonial`, `/contact`).
-
-## Bilinen notlar
-
-- **Formlar:** Admin ekleme ve güncelleme formları ödevdeki örneğe uygun **Reactive Forms** (`FormGroup`, `patchValue`, `Validators`). Giriş ve ziyaretçi formları (rezervasyon, iletişim, bülten) `ngModel` ile yazıldı.
-- **Tarih ve saat alanları** temanın Bootstrap 4 eklentisi yerine tarayıcının kendi `type="date"` / `type="time"` alanlarıdır (proje Bootstrap 5 kullanıyor).
-- **Navbar:** Temadaki "Pages" açılır menüsü düz bağlantılara çevrildi.
-- Yorumlar bölümündeki owl.carousel, veri geldikten sonra elle başlatılır ve sayfadan çıkılırken temizlenir.
-- Ürün, banner vb. görsel alanları bir adres ister (ör. `img/menu-1.jpg` ya da bir URL). Dosya yükleme yoktur.
 
 ## Yol haritası
 
