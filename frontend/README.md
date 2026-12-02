@@ -8,33 +8,65 @@ Arka yüz aynı reponun `backend/` klasöründedir: **CoffeeShop API** (ASP.NET 
 
 ## Ekran görüntüleri
 
+Projedeki bütün sayfalar. Görüntüler `docs/screenshots/` klasöründedir.
+
 ### Herkese açık site
 
-| Ana sayfa | Menü |
+| **Ana sayfa** (`/`) | **Hakkımızda** (`/about`) |
 |---|---|
-| ![Ana sayfa](docs/screenshots/01-ana-sayfa.jpg) | ![Menü](docs/screenshots/02-menu.jpg) |
+| ![Ana sayfa](docs/screenshots/01-ana-sayfa.jpg) | ![Hakkımızda](docs/screenshots/02-hakkimizda.jpg) |
 
-| Rezervasyon | İletişim |
+| **Hizmetler** (`/services`) | **Menü** (`/menu`) |
 |---|---|
-| ![Rezervasyon](docs/screenshots/03-rezervasyon.jpg) | ![İletişim](docs/screenshots/04-iletisim.jpg) |
+| ![Hizmetler](docs/screenshots/03-hizmetler.jpg) | ![Menü](docs/screenshots/04-menu.jpg) |
 
-| Giriş | Mobil menü |
+| **Rezervasyon** (`/reservation`) | **Yorumlar** (`/testimonial`) |
 |---|---|
-| ![Giriş](docs/screenshots/05-giris.jpg) | ![Mobil menü](docs/screenshots/06-mobil-menu.jpg) |
+| ![Rezervasyon](docs/screenshots/05-rezervasyon.jpg) | ![Yorumlar](docs/screenshots/06-yorumlar.jpg) |
+
+| **İletişim** (`/contact`) | **Giriş** (`/login`) |
+|---|---|
+| ![İletişim](docs/screenshots/07-iletisim.jpg) | ![Giriş](docs/screenshots/08-giris.jpg) |
+
+| **Mobil menü** (390 px genişlik) |   |
+|---|---|
+| ![Mobil menü](docs/screenshots/09-mobil-menu.jpg) |   |
 
 ### Admin paneli
 
-| Özet | Ürünler |
-|---|---|
-| ![Özet](docs/screenshots/07-admin-ozet.jpg) | ![Ürünler](docs/screenshots/08-admin-urunler.jpg) |
+Giriş yapmadan `/admin` altındaki hiçbir sayfa açılmaz. Güncelleme sayfaları listedeki "Güncelle" butonuyla açılır.
 
-| Ürün ekle | Teklifler |
+| **Özet** (`/admin`) | **Kategoriler** (`/admin/categories`) |
 |---|---|
-| ![Ürün ekle](docs/screenshots/09-admin-urun-ekle.jpg) | ![Teklifler](docs/screenshots/12-admin-teklifler.jpg) |
+| ![Özet](docs/screenshots/10-admin-ozet.jpg) | ![Kategoriler](docs/screenshots/11-admin-kategoriler.jpg) |
 
-| Rezervasyonlar | Mesajlar | Bülten aboneleri |
-|---|---|---|
-| ![Rezervasyonlar](docs/screenshots/10-admin-rezervasyonlar.jpg) | ![Mesajlar](docs/screenshots/11-admin-mesajlar.jpg) | ![Aboneler](docs/screenshots/13-admin-aboneler.jpg) |
+| **Ürünler** (`/admin/products`) | **Ürün ekle** (`/admin/products/create`) |
+|---|---|
+| ![Ürünler](docs/screenshots/12-admin-urunler.jpg) | ![Ürün ekle](docs/screenshots/13-admin-urun-ekle.jpg) |
+
+| **Ürün güncelle** (`/admin/products/update`) | **Bannerlar** (`/admin/banners`) |
+|---|---|
+| ![Ürün güncelle](docs/screenshots/14-admin-urun-guncelle.jpg) | ![Bannerlar](docs/screenshots/15-admin-bannerlar.jpg) |
+
+| **Hakkımızda** (`/admin/abouts`) | **Hizmetler** (`/admin/service-items`) |
+|---|---|
+| ![Hakkımızda](docs/screenshots/16-admin-hakkimizda.jpg) | ![Hizmetler](docs/screenshots/17-admin-hizmetler.jpg) |
+
+| **Yorumlar** (`/admin/testimonials`) | **Teklifler** (`/admin/offers`) |
+|---|---|
+| ![Yorumlar](docs/screenshots/18-admin-yorumlar.jpg) | ![Teklifler](docs/screenshots/19-admin-teklifler.jpg) |
+
+| **Çalışma saatleri** (`/admin/open-hours`) | **İletişim bilgisi** (`/admin/contact-infos`) |
+|---|---|
+| ![Çalışma saatleri](docs/screenshots/20-admin-calisma-saatleri.jpg) | ![İletişim bilgisi](docs/screenshots/21-admin-iletisim-bilgisi.jpg) |
+
+| **Rezervasyonlar** (`/admin/reservations`) | **Rezervasyon güncelle** (`/admin/reservations/update`) |
+|---|---|
+| ![Rezervasyonlar](docs/screenshots/22-admin-rezervasyonlar.jpg) | ![Rezervasyon güncelle](docs/screenshots/23-admin-rezervasyon-guncelle.jpg) |
+
+| **Mesajlar** (`/admin/contact-messages`) | **Bülten aboneleri** (`/admin/subscribers`) |
+|---|---|
+| ![Mesajlar](docs/screenshots/24-admin-mesajlar.jpg) | ![Bülten aboneleri](docs/screenshots/25-admin-aboneler.jpg) |
 
 ## Özellikler
 

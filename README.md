@@ -15,11 +15,11 @@ Her klasörün kendi README'si daha ayrıntılıdır: [frontend/README.md](front
 
 | Ana sayfa | Menü |
 |---|---|
-| ![Ana sayfa](frontend/docs/screenshots/01-ana-sayfa.jpg) | ![Menü](frontend/docs/screenshots/02-menu.jpg) |
+| ![Ana sayfa](frontend/docs/screenshots/01-ana-sayfa.jpg) | ![Menü](frontend/docs/screenshots/04-menu.jpg) |
 
 | Admin: özet | Admin: ürünler |
 |---|---|
-| ![Admin özet](frontend/docs/screenshots/07-admin-ozet.jpg) | ![Admin ürünler](frontend/docs/screenshots/08-admin-urunler.jpg) |
+| ![Admin özet](frontend/docs/screenshots/10-admin-ozet.jpg) | ![Admin ürünler](frontend/docs/screenshots/12-admin-urunler.jpg) |
 
 Tüm ekran görüntüleri: [frontend/docs/screenshots](frontend/docs/screenshots).
 
