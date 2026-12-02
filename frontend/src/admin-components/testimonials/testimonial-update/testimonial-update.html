@@ -1,0 +1,32 @@
+<div class="page-head">
+  <h3>Yorum güncelle</h3>
+</div>
+
+<form class="form-panel" (submit)="update()">
+  <input type="hidden" name="id" [(ngModel)]="testimonial.id" />
+
+  <div class="field full">
+    <label for="clientName">Müşteri adı</label>
+    <input id="clientName" type="text" name="clientName" [(ngModel)]="testimonial.clientName" class="form-control" required />
+  </div>
+
+  <div class="field full">
+    <label for="profession">Meslek</label>
+    <input id="profession" type="text" name="profession" [(ngModel)]="testimonial.profession" class="form-control" />
+  </div>
+
+  <div class="field full">
+    <label for="comment">Yorum</label>
+    <textarea id="comment" name="comment" rows="3" [(ngModel)]="testimonial.comment" class="form-control" required></textarea>
+  </div>
+
+  <div class="field full">
+    <label for="imageUrl">Resim adresi</label>
+    <input id="imageUrl" type="text" name="imageUrl" [(ngModel)]="testimonial.imageUrl" class="form-control" />
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <a routerLink="/admin/testimonials" class="abtn abtn-line">Vazgeç</a>
+  </div>
+</form>

@@ -1,0 +1,33 @@
+<div class="page-head">
+  <h3>Yeni teklif</h3>
+</div>
+
+<form class="form-panel" (submit)="create()">
+  <div class="field full">
+    <label for="discountText">İndirim metni (örn. %50 İNDİRİM)</label>
+    <input id="discountText" type="text" name="discountText" [(ngModel)]="offer.discountText" class="form-control" required />
+  </div>
+
+  <div class="field full">
+    <label for="title">Başlık</label>
+    <input id="title" type="text" name="title" [(ngModel)]="offer.title" class="form-control" required />
+  </div>
+
+  <div class="field full">
+    <label for="description">Açıklama</label>
+    <textarea id="description" name="description" rows="3" [(ngModel)]="offer.description" class="form-control"></textarea>
+  </div>
+
+  <div class="field full">
+    <label for="placement">Gösterileceği yer</label>
+    <select id="placement" name="placement" [(ngModel)]="offer.placement" class="form-control" required>
+      <option value="Home">Ana sayfa teklif bölümü</option>
+      <option value="Reservation">Rezervasyon bölümü</option>
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="abtn abtn-primary">Kaydet</button>
+    <a routerLink="/admin/offers" class="abtn abtn-line">Vazgeç</a>
+  </div>
+</form>

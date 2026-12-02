@@ -1,0 +1,54 @@
+<div class="admin-shell">
+  <aside class="admin-side">
+    <a class="admin-brand" routerLink="/admin">
+      <span class="brand-mark"><i class="fa fa-coffee"></i></span>
+      <span class="brand-text">
+        <strong>Koppee</strong>
+        <small>Yönetim paneli</small>
+      </span>
+    </a>
+
+    <nav class="admin-nav">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <i class="fa fa-th-large"></i> Özet
+      </a>
+      <span class="nav-group">Menü</span>
+      <a routerLink="/admin/categories" routerLinkActive="active"><i class="fa fa-tags"></i> Kategoriler</a>
+      <a routerLink="/admin/products" routerLinkActive="active"><i class="fa fa-coffee"></i> Ürünler</a>
+      <span class="nav-group">Site içeriği</span>
+      <a routerLink="/admin/banners" routerLinkActive="active"><i class="fa fa-image"></i> Bannerlar</a>
+      <a routerLink="/admin/abouts" routerLinkActive="active"><i class="fa fa-info-circle"></i> Hakkımızda</a>
+      <a routerLink="/admin/service-items" routerLinkActive="active"><i class="fa fa-concierge-bell"></i> Hizmetler</a>
+      <a routerLink="/admin/testimonials" routerLinkActive="active"><i class="fa fa-comment"></i> Yorumlar</a>
+      <a routerLink="/admin/offers" routerLinkActive="active"><i class="fa fa-percent"></i> Teklifler</a>
+      <a routerLink="/admin/open-hours" routerLinkActive="active"><i class="fa fa-clock"></i> Çalışma saatleri</a>
+      <a routerLink="/admin/contact-infos" routerLinkActive="active"><i class="fa fa-address-card"></i> İletişim bilgisi</a>
+      <span class="nav-group">Gelen</span>
+      <a routerLink="/admin/reservations" routerLinkActive="active"><i class="fa fa-table"></i> Rezervasyonlar</a>
+      <a routerLink="/admin/contact-messages" routerLinkActive="active"><i class="fa fa-envelope-open"></i> Mesajlar</a>
+      <a routerLink="/admin/subscribers" routerLinkActive="active"><i class="fa fa-envelope"></i> Bülten aboneleri</a>
+    </nav>
+
+    <a class="side-site" routerLink="/">
+      <i class="fa fa-external-link-alt"></i>
+      <span>Siteyi görüntüle</span>
+    </a>
+  </aside>
+
+  <div class="admin-body">
+    <header class="admin-top">
+      <span class="top-date">{{ today }}</span>
+      <div class="top-user">
+        <span class="avatar">{{ initial }}</span>
+        <span class="top-name">{{ userName }}</span>
+        <button type="button" class="top-logout" (click)="logout()">
+          <i class="fa fa-sign-out-alt"></i> Çıkış yap
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

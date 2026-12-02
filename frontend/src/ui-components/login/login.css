@@ -1,0 +1,102 @@
+/* Koppee navbar'ı sayfanın üstüne biner (position: absolute).
+   Formu navbar'ın altından başlatıyoruz, yoksa kullanıcı adı kutusuna tıklanmaz. */
+:host {
+  display: block;
+  position: relative;
+  padding-top: 170px;
+}
+
+/* Beyaz KOPPEE yazısı açık zeminde görünsün diye koyu şerit */
+:host::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  background: #33211d;
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e9dcc9;
+  border-radius: 10px;
+}
+
+.login-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.login-hint {
+  margin: 0 0 24px;
+  color: #7a6a60;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.form-control {
+  height: auto;
+  padding: 10px 12px;
+  border: 1px solid #e9dcc9;
+  border-radius: 6px;
+}
+
+.form-control:focus {
+  border-color: #da9f5b;
+  box-shadow: 0 0 0 3px rgba(218, 159, 91, 0.25);
+  outline: 0;
+}
+
+.login-error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fbeae6;
+  color: #a93a2b;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #33211d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  background: #4a332d;
+}
+
+.login-submit:focus-visible {
+  outline: 2px solid #da9f5b;
+  outline-offset: 2px;
+}
+
+/* Dar ekranda navbar normal akışta ve kendi rengini taşıyor */
+@media (max-width: 991.98px) {
+  :host {
+    padding-top: 24px;
+  }
+  :host::before {
+    display: none;
+  }
+  .login-card {
+    margin: 0 16px 24px;
+  }
+}

@@ -1,0 +1,41 @@
+<div class="page-head">
+  <h3>Ürün güncelle</h3>
+</div>
+
+<form class="form-panel" (submit)="update()">
+  <input type="hidden" name="id" [(ngModel)]="product.id" />
+
+  <div class="field full">
+    <label for="name">Ürün adı</label>
+    <input id="name" type="text" name="name" [(ngModel)]="product.name" class="form-control" required />
+  </div>
+
+  <div class="field full">
+    <label for="description">Açıklama</label>
+    <textarea id="description" name="description" rows="3" [(ngModel)]="product.description" class="form-control"></textarea>
+  </div>
+
+  <div class="field full">
+    <label for="price">Fiyat (₺)</label>
+    <input id="price" type="number" name="price" min="0" step="0.01" [(ngModel)]="product.price" class="form-control" required />
+  </div>
+
+  <div class="field full">
+    <label for="imageUrl">Resim adresi</label>
+    <input id="imageUrl" type="text" name="imageUrl" [(ngModel)]="product.imageUrl" class="form-control" />
+  </div>
+
+  <div class="field full">
+    <label for="categoryId">Kategori</label>
+    <select id="categoryId" name="categoryId" [(ngModel)]="product.categoryId" class="form-control" required>
+      @for (c of categories(); track c.id) {
+      <option [ngValue]="c.id">{{ c.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <a routerLink="/admin/products" class="abtn abtn-line">Vazgeç</a>
+  </div>
+</form>

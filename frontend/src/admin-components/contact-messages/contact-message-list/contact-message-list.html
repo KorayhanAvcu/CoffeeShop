@@ -1,0 +1,47 @@
+<div class="page-head">
+  <div>
+    <h3>İletişim mesajları</h3>
+    <p class="page-sub">{{ items().length }} mesaj, {{ unreadCount() }} okunmamış</p>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Gönderen</th>
+        <th>Mesaj</th>
+        <th>Tarih</th>
+        <th class="col-actions">İşlemler</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items(); track item.id) {
+      <tr [style.font-weight]="item.isRead ? 'normal' : '700'">
+        <td>
+          {{ item.name }}
+          <small class="d-block">{{ item.email }}</small>
+        </td>
+        <td>
+          {{ item.subject }}
+          <small class="d-block">{{ item.message }}</small>
+        </td>
+        <td>{{ item.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+        <td class="col-actions">
+          <button type="button" class="abtn abtn-line abtn-sm" (click)="toggleRead(item)">
+            <i class="fa fa-check"></i> {{ item.isRead ? 'Okunmadı yap' : 'Okundu yap' }}
+          </button>
+          <button type="button" class="abtn abtn-danger abtn-sm" (click)="delete(item)"><i class="fa fa-trash"></i> Sil</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr class="empty-row">
+        <td colspan="4">
+          <i class="fa fa-comment"></i>
+          <p>Henüz mesaj yok.</p>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

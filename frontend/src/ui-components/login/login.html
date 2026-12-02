@@ -1,0 +1,22 @@
+<div class="login-card">
+  <h3>Yönetici girişi</h3>
+  <p class="login-hint">Admin paneline girmek için hesabınla oturum aç.</p>
+
+  <form (submit)="login()">
+    <div class="field">
+      <label for="userNameOrEmail">Kullanıcı adı veya e-posta</label>
+      <input id="userNameOrEmail" type="text" name="userNameOrEmail" class="form-control" [(ngModel)]="userLogin.userNameOrEmail" required />
+    </div>
+
+    <div class="field">
+      <label for="password">Şifre</label>
+      <input id="password" type="password" name="password" class="form-control" [(ngModel)]="userLogin.password" required />
+    </div>
+
+    @if (errorMessage()) {
+    <p class="login-error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="login-submit">Giriş yap</button>
+  </form>
+</div>

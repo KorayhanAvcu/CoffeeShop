@@ -1,0 +1,24 @@
+@if (items().length > 0) {
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="section-title">
+      <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Yorumlar</h4>
+      <h1 class="display-4">Müşterilerimiz Ne Diyor</h1>
+    </div>
+    <div #carousel class="owl-carousel testimonial-carousel">
+      @for (t of items(); track t.id) {
+      <div class="testimonial-item">
+        <div class="d-flex align-items-center mb-3">
+          <img class="img-fluid" [src]="t.imageUrl || 'img/testimonial-1.jpg'" [alt]="t.clientName" />
+          <div class="ml-3 ms-3">
+            <h4>{{ t.clientName }}</h4>
+            <i>{{ t.profession }}</i>
+          </div>
+        </div>
+        <p class="m-0">{{ t.comment }}</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>
+}

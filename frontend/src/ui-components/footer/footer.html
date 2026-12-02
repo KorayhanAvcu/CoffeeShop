@@ -1,0 +1,58 @@
+<div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
+  <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
+    <div class="col-lg-3 col-md-6 mb-5">
+      <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">İletişim</h4>
+      @if (info(); as i) {
+      <p><i class="fa fa-map-marker-alt mr-2 me-2"></i>{{ i.address }}</p>
+      <p><i class="fa fa-phone-alt mr-2 me-2"></i>{{ i.phone }}</p>
+      <p class="m-0"><i class="fa fa-envelope mr-2 me-2"></i>{{ i.email }}</p>
+      }
+    </div>
+    <div class="col-lg-3 col-md-6 mb-5">
+      <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Bizi takip et</h4>
+      @if (info(); as i) {
+      <p>{{ i.description }}</p>
+      <div class="d-flex justify-content-start">
+        @if (i.twitter) {
+        <a class="btn btn-lg btn-outline-light btn-lg-square mr-2 me-2" [href]="i.twitter" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        }
+        @if (i.facebook) {
+        <a class="btn btn-lg btn-outline-light btn-lg-square mr-2 me-2" [href]="i.facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        }
+        @if (i.linkedIn) {
+        <a class="btn btn-lg btn-outline-light btn-lg-square mr-2 me-2" [href]="i.linkedIn" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        }
+        @if (i.instagram) {
+        <a class="btn btn-lg btn-outline-light btn-lg-square" [href]="i.instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        }
+      </div>
+      }
+    </div>
+    <div class="col-lg-3 col-md-6 mb-5">
+      <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Çalışma saatleri</h4>
+      <div>
+        @for (h of hours(); track h.id) {
+        <h6 class="text-white text-uppercase">{{ h.dayRange }}</h6>
+        <p>{{ h.hours }}</p>
+        }
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-5">
+      <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Bülten</h4>
+      <p>Kampanya ve yeniliklerden haberdar olmak için e-posta adresini bırak.</p>
+      <form class="w-100" (submit)="subscribe()">
+        <div class="input-group">
+          <input type="email" name="email" class="form-control border-light" style="padding: 25px;" placeholder="E-posta adresin" [(ngModel)]="email" required />
+          <button type="submit" class="btn btn-primary font-weight-bold px-3" [disabled]="sending()">Kaydol</button>
+        </div>
+        @if (message()) {
+        <p class="mt-2 mb-0" [class.text-warning]="!success()" [class.text-success]="success()">{{ message() }}</p>
+        }
+      </form>
+    </div>
+  </div>
+  <div class="container-fluid text-center text-white border-top mt-4 py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+    <p class="mb-2 text-white">Telif hakkı &copy; <strong>Koppee</strong>. Tüm hakları saklıdır.</p>
+    <p class="m-0 text-white">Tasarım: <a class="font-weight-bold" href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a> Dağıtım: <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a></p>
+  </div>
+</div>

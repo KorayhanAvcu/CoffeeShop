@@ -1,0 +1,64 @@
+<div class="page-head">
+  <div>
+    <h3>Bannerlar</h3>
+    <p class="page-sub">{{ items().length }} kayıt</p>
+  </div>
+  <a routerLink="create" class="abtn abtn-primary"><i class="fa fa-plus"></i> Yeni banner ekle</a>
+</div>
+
+<div class="panel">
+  <div class="toolbar">
+    <label class="search">
+      <i class="fa fa-search"></i>
+      <input type="search" placeholder="Ara" [value]="search()" (input)="search.set($any($event.target).value)" />
+    </label>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Banner</th>
+        <th class="col-actions">İşlemler</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of filtered(); track item.id) {
+      <tr>
+        <td>
+          <div class="cell-product">
+            <span class="thumb">
+              @if (item.imageUrl) {
+              <img [src]="item.imageUrl" alt="" />
+              } @else {
+              <i class="fa fa-image"></i>
+              }
+            </span>
+            <span class="cell-name">
+              {{ item.title }}
+              @if (item.subtitle) {
+              <small>{{ item.subtitle }}</small>
+              }
+            </span>
+          </div>
+        </td>
+        <td class="col-actions">
+          <a class="abtn abtn-line abtn-sm" routerLink="update" [state]="{ data: item }"><i class="fa fa-pen"></i> Güncelle</a>
+          <button type="button" class="abtn abtn-danger abtn-sm" (click)="delete(item)"><i class="fa fa-trash"></i> Sil</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr class="empty-row">
+        <td colspan="2">
+          <i class="fa fa-image"></i>
+          @if (items().length === 0) {
+          <p>Henüz kayıt yok. İlkini ekleyerek başla.</p>
+          <a routerLink="create" class="abtn abtn-primary abtn-sm">Yeni banner ekle</a>
+          } @else {
+          <p>"{{ search() }}" ile eşleşen kayıt bulunamadı.</p>
+          }
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

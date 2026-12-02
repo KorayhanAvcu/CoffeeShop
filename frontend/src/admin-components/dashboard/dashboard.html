@@ -1,0 +1,87 @@
+<section class="hero">
+  <div>
+    <h3>{{ greeting }}, {{ userName }}</h3>
+    <p>Menüyü güncel tutmak için buradan başlayabilirsin.</p>
+  </div>
+  <div class="hero-actions">
+    <a routerLink="/admin/products/create" class="abtn abtn-gold"><i class="fa fa-plus"></i> Yeni ürün</a>
+    <a routerLink="/admin/categories/create" class="abtn abtn-ghost"><i class="fa fa-plus"></i> Yeni kategori</a>
+  </div>
+</section>
+
+<section class="stats">
+  <article class="stat">
+    <span class="stat-icon tone-gold"><i class="fa fa-coffee"></i></span>
+    <div>
+      <strong>{{ products().length }}</strong>
+      <span>Ürün</span>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon tone-sage"><i class="fa fa-tags"></i></span>
+    <div>
+      <strong>{{ categories().length }}</strong>
+      <span>Kategori</span>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon tone-clay"><i class="fa fa-lira-sign"></i></span>
+    <div>
+      <strong>{{ tl(averagePrice()) }}</strong>
+      <span>Ortalama fiyat</span>
+    </div>
+  </article>
+  <article class="stat">
+    <span class="stat-icon tone-espresso"><i class="fa fa-star"></i></span>
+    <div>
+      <strong class="stat-name">{{ mostExpensive()?.name ?? '-' }}</strong>
+      <span>En pahalı ürün</span>
+    </div>
+  </article>
+</section>
+
+<section class="columns">
+  <div class="panel">
+    <div class="panel-title">
+      <h4>Kategorilere göre ürünler</h4>
+    </div>
+    <div class="panel-body">
+      @for (row of byCategory(); track row.name) {
+      <div class="bar-row">
+        <span class="bar-name">{{ row.name }}</span>
+        <span class="bar-track"><span class="bar-fill" [style.width.%]="row.percent"></span></span>
+        <span class="bar-count">{{ row.count }}</span>
+      </div>
+      } @empty {
+      <p class="muted">Henüz kategori yok.</p>
+      }
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <h4>Son eklenen ürünler</h4>
+      <a routerLink="/admin/products">Tümünü gör</a>
+    </div>
+    <ul class="latest">
+      @for (item of latest(); track item.id) {
+      <li>
+        <span class="thumb">
+          @if (item.imageUrl) {
+          <img [src]="item.imageUrl" alt="" />
+          } @else {
+          <i class="fa fa-coffee"></i>
+          }
+        </span>
+        <span class="latest-name">
+          {{ item.name }}
+          <small>{{ item.categoryName }}</small>
+        </span>
+        <span class="price">{{ tl(item.price) }}</span>
+      </li>
+      } @empty {
+      <li class="muted">Henüz ürün yok. Menüne ilk ürünü ekle.</li>
+      }
+    </ul>
+  </div>
+</section>

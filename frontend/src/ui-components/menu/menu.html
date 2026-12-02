@@ -1,0 +1,29 @@
+@if (groups().length > 0) {
+<div class="container-fluid pt-5">
+  <div class="container">
+    <div class="section-title">
+      <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Menü ve Fiyatlar</h4>
+      <h1 class="display-4">Uygun Fiyatlar</h1>
+    </div>
+    <div class="row">
+      @for (g of groups(); track g.category.id) {
+      <div class="col-lg-6">
+        <h1 class="mb-5">{{ g.category.name }}</h1>
+        @for (p of g.items; track p.id) {
+        <div class="row align-items-center mb-5">
+          <div class="col-4 col-sm-3">
+            <img class="w-100 rounded-circle mb-3 mb-sm-0" [src]="p.imageUrl || 'img/menu-1.jpg'" [alt]="p.name" />
+            <h5 class="menu-price" style="font-size: 13px;">{{ lira(p.price) }}</h5>
+          </div>
+          <div class="col-8 col-sm-9">
+            <h4>{{ p.name }}</h4>
+            <p class="m-0">{{ p.description }}</p>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</div>
+}

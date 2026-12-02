@@ -1,0 +1,21 @@
+<div class="container-fluid p-0 nav-bar">
+  <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+    <a routerLink="/" class="navbar-brand px-lg-4 m-0">
+      <h1 class="m-0 display-4 text-uppercase text-white">KOPPEE</h1>
+    </a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Menüyü aç">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+      <div class="navbar-nav ms-auto ml-auto p-4">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item nav-link">Ana Sayfa</a>
+        <a routerLink="/about" routerLinkActive="active" class="nav-item nav-link">Hakkımızda</a>
+        <a routerLink="/services" routerLinkActive="active" class="nav-item nav-link">Hizmetler</a>
+        <a routerLink="/menu" routerLinkActive="active" class="nav-item nav-link">Menü</a>
+        <a routerLink="/reservation" routerLinkActive="active" class="nav-item nav-link">Rezervasyon</a>
+        <a routerLink="/testimonial" routerLinkActive="active" class="nav-item nav-link">Yorumlar</a>
+        <a routerLink="/contact" routerLinkActive="active" class="nav-item nav-link">İletişim</a>
+      </div>
+    </div>
+  </nav>
+</div>

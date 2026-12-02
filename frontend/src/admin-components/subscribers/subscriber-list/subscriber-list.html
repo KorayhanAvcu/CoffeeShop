@@ -1,0 +1,36 @@
+<div class="page-head">
+  <div>
+    <h3>Bülten aboneleri</h3>
+    <p class="page-sub">{{ items().length }} abone</p>
+  </div>
+</div>
+
+<div class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>E-posta</th>
+        <th>Kayıt tarihi</th>
+        <th class="col-actions">İşlemler</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items(); track item.id) {
+      <tr>
+        <td>{{ item.email }}</td>
+        <td>{{ item.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+        <td class="col-actions">
+          <button type="button" class="abtn abtn-danger abtn-sm" (click)="delete(item)"><i class="fa fa-trash"></i> Sil</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr class="empty-row">
+        <td colspan="3">
+          <i class="fa fa-envelope"></i>
+          <p>Henüz abone yok.</p>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

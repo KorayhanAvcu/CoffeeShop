@@ -1,0 +1,24 @@
+@if (banners().length > 0) {
+<div class="container-fluid p-0 mb-5">
+  <div id="blog-carousel" class="carousel slide overlay-bottom" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      @for (b of banners(); track b.id) {
+      <div class="carousel-item" [class.active]="$first">
+        <img class="w-100" [src]="b.imageUrl" [alt]="b.title" />
+        <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+          <h2 class="text-primary font-weight-medium m-0">{{ b.subtitle }}</h2>
+          <h1 class="display-1 text-white m-0">{{ b.title }}</h1>
+          <h2 class="text-white m-0">{{ b.description }}</h2>
+        </div>
+      </div>
+      }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#blog-carousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#blog-carousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div>
+}

@@ -1,0 +1,27 @@
+@if (about(); as a) {
+<!-- About Start -->
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="section-title">
+      <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">{{ a.title }}</h4>
+      <h1 class="display-4">{{ a.subtitle }}</h1>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 py-0 py-lg-5">
+        <h1 class="mb-3">Hikâyemiz</h1>
+        <p>{{ a.story }}</p>
+      </div>
+      <div class="col-lg-4 py-5 py-lg-0" style="min-height: 500px;">
+        <div class="position-relative h-100">
+          <img class="position-absolute w-100 h-100" [src]="a.imageUrl" [alt]="a.title" style="object-fit: cover;" />
+        </div>
+      </div>
+      <div class="col-lg-4 py-0 py-lg-5">
+        <h1 class="mb-3">Vizyonumuz</h1>
+        <p>{{ a.vision }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- About End -->
+}

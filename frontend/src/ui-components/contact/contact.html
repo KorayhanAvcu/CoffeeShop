@@ -1,0 +1,53 @@
+<div class="container-fluid pt-5">
+  <div class="container">
+    <div class="section-title">
+      <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">İletişim</h4>
+      <h1 class="display-4">Bize Yazın</h1>
+    </div>
+    @if (info(); as i) {
+    <div class="row px-3 pb-2">
+      <div class="col-sm-4 text-center mb-3">
+        <i class="fa fa-2x fa-map-marker-alt mb-3 text-primary"></i>
+        <h4 class="font-weight-bold">Adres</h4>
+        <p>{{ i.address }}</p>
+      </div>
+      <div class="col-sm-4 text-center mb-3">
+        <i class="fa fa-2x fa-phone-alt mb-3 text-primary"></i>
+        <h4 class="font-weight-bold">Telefon</h4>
+        <p>{{ i.phone }}</p>
+      </div>
+      <div class="col-sm-4 text-center mb-3">
+        <i class="far fa-2x fa-envelope mb-3 text-primary"></i>
+        <h4 class="font-weight-bold">E-posta</h4>
+        <p>{{ i.email }}</p>
+      </div>
+    </div>
+    }
+    <div class="row justify-content-center">
+      <div class="col-md-8 pb-5">
+        <div class="contact-form">
+          <form (submit)="send()">
+            <div class="control-group mb-3">
+              <input type="text" name="name" class="form-control bg-transparent p-4" placeholder="Adın" [(ngModel)]="form.name" required />
+            </div>
+            <div class="control-group mb-3">
+              <input type="email" name="email" class="form-control bg-transparent p-4" placeholder="E-posta" [(ngModel)]="form.email" required />
+            </div>
+            <div class="control-group mb-3">
+              <input type="text" name="subject" class="form-control bg-transparent p-4" placeholder="Konu" [(ngModel)]="form.subject" required />
+            </div>
+            <div class="control-group mb-3">
+              <textarea name="message" class="form-control bg-transparent py-3 px-4" rows="5" placeholder="Mesajın" [(ngModel)]="form.message" required></textarea>
+            </div>
+            <div>
+              <button class="btn btn-primary font-weight-bold py-3 px-5" type="submit" [disabled]="sending()">Mesaj Gönder</button>
+            </div>
+            @if (message()) {
+            <p class="mt-3 mb-0" [class.text-danger]="!success()" [class.text-success]="success()">{{ message() }}</p>
+            }
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

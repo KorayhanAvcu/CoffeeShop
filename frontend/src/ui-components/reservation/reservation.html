@@ -1,0 +1,56 @@
+<div class="container-fluid my-5">
+  <div class="container">
+    <div class="reservation position-relative overlay-top overlay-bottom">
+      <div class="row align-items-center">
+        <div class="col-lg-6 my-5 my-lg-0">
+          <div class="p-5">
+            @if (offer(); as o) {
+            <div class="mb-4">
+              <h1 class="display-3 text-primary">{{ o.discountText }}</h1>
+              <h1 class="text-white">{{ o.title }}</h1>
+            </div>
+            <p class="text-white">{{ o.description }}</p>
+            } @else {
+            <div class="mb-4">
+              <h1 class="text-white">Online Rezervasyon</h1>
+            </div>
+            <p class="text-white">Masanı internetten ayırt, sıra beklemeden keyfini çıkar.</p>
+            }
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="text-center p-5" style="background: rgba(51, 33, 29, .8);">
+            <h1 class="text-white mb-4 mt-5">Masanı Ayırt</h1>
+            <form class="mb-5" (submit)="send()">
+              <div class="form-group mb-3">
+                <input type="text" name="name" class="form-control bg-transparent border-primary p-4" placeholder="Adın" [(ngModel)]="form.name" required />
+              </div>
+              <div class="form-group mb-3">
+                <input type="email" name="email" class="form-control bg-transparent border-primary p-4" placeholder="E-posta" [(ngModel)]="form.email" required />
+              </div>
+              <div class="form-group mb-3">
+                <input type="date" name="date" class="form-control bg-transparent border-primary p-4" style="color-scheme: dark;" [min]="today" [(ngModel)]="form.date" required />
+              </div>
+              <div class="form-group mb-3">
+                <input type="time" name="time" class="form-control bg-transparent border-primary p-4" style="color-scheme: dark;" [(ngModel)]="form.time" required />
+              </div>
+              <div class="form-group mb-3">
+                <select name="personCount" class="form-select bg-transparent border-primary px-4" style="height: 49px; color: #fff;" [(ngModel)]="form.personCount" required>
+                  @for (n of persons; track n) {
+                  <option [ngValue]="n" style="color: #000;">{{ n }} kişi</option>
+                  }
+                </select>
+              </div>
+              <div>
+                <button class="btn btn-primary btn-block w-100 font-weight-bold py-3" type="submit" [disabled]="sending()">Rezervasyon Yap</button>
+              </div>
+              @if (message()) {
+              <p class="mt-3 mb-0" [class.text-warning]="!success()" [class.text-success]="success()">{{ message() }}</p>
+              }
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

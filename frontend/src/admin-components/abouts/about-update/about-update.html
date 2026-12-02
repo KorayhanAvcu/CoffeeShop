@@ -1,0 +1,37 @@
+<div class="page-head">
+  <h3>Hakkımızda güncelle</h3>
+</div>
+
+<form class="form-panel" (submit)="update()">
+  <input type="hidden" name="id" [(ngModel)]="about.id" />
+
+  <div class="field full">
+    <label for="title">Başlık</label>
+    <input id="title" type="text" name="title" [(ngModel)]="about.title" class="form-control" required />
+  </div>
+
+  <div class="field full">
+    <label for="subtitle">Alt başlık</label>
+    <input id="subtitle" type="text" name="subtitle" [(ngModel)]="about.subtitle" class="form-control" />
+  </div>
+
+  <div class="field full">
+    <label for="story">Hikâye</label>
+    <textarea id="story" name="story" rows="3" [(ngModel)]="about.story" class="form-control" required></textarea>
+  </div>
+
+  <div class="field full">
+    <label for="vision">Vizyon</label>
+    <textarea id="vision" name="vision" rows="3" [(ngModel)]="about.vision" class="form-control" required></textarea>
+  </div>
+
+  <div class="field full">
+    <label for="imageUrl">Resim adresi</label>
+    <input id="imageUrl" type="text" name="imageUrl" [(ngModel)]="about.imageUrl" class="form-control" required />
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="abtn abtn-primary">Güncelle</button>
+    <a routerLink="/admin/abouts" class="abtn abtn-line">Vazgeç</a>
+  </div>
+</form>
